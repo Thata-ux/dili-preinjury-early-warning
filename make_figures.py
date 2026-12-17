@@ -117,8 +117,17 @@ def save(fig, out: Path, name: str):
         # EPS has no alpha channel; a transparent patch would rasterise oddly.
         fig.patch.set_alpha(1.0)
         fig.savefig(sub / f"{stem}.eps", format="eps")
-        fig.savefig(sub / f"{stem}.tif", format="tiff", dpi=600,
+        tif = sub / f"{stem}.tif"
+        fig.savefig(tif, format="tiff", dpi=600,
                     pil_kwargs={"compression": "tiff_lzw"})
+        # Flatten the alpha channel: production workflows reject RGBA TIFFs, or
+        # rasterise the transparency as solid black.
+        from PIL import Image
+        with Image.open(tif) as im:
+            if im.mode in ("RGBA", "LA", "PA"):
+                flat = Image.new("RGB", im.size, "white")
+                flat.paste(im, mask=im.split()[-1])
+                flat.save(tif, format="tiff", dpi=(600, 600), compression="tiff_lzw")
         written += f"  ->  production/{stem}.eps / .tif"
 
     plt.close(fig)
