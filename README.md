@@ -329,8 +329,9 @@ derived/
   cluster_inference.json              compound-clustered intervals for every statistic
   fold_composition.csv                arms, classes and AUC per leave-one-compound-out fold
 
-figures/                              Figures 1-4 (PNG + vector PDF); figures/springer/ holds
-                                      600 dpi TIFF/EPS submission copies (Fig1-Fig4)
+figures/                              Figures 1-4 (PNG + vector PDF); figures/production/
+                                      holds 600 dpi TIFF/EPS copies (Figure1-Figure4),
+                                      written by make_figures.py --production
 esm/ESM_{1-9}.xlsx                    Supplementary Data S1-S9 (built by make_esm.py)
 references.json / references.ris      manuscript reference list [1]-[36], CSL-JSON and RIS
                                       (import into Mendeley/Zotero; built by make_ris.py)
@@ -405,7 +406,7 @@ on load: a score compared with itself must return *p* = 1, and its AUC must matc
 
 Abdul Karim D.D., Andika T.H., Gameiro J.F., Ardhy F.
 *Pre-Injury Hepatic Transcriptome Predicts Later-Onset Drug-Induced Liver Injury in Rat:
-Compound-Held-Out Evidence Beyond Dose.* Manuscript in preparation.
+Compound-Held-Out Validation Against a Dose Baseline.* Manuscript in preparation.
 
 Corresponding author: Tahta Herdian Andika, Department of Informatics Engineering,
 Universitas Aisyah Pringsewu, Indonesia — tahta.herdian.a@aisyahuniversity.ac.id

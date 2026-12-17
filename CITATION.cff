@@ -1,6 +1,6 @@
 cff-version: 1.2.0
 message: "If you use this code or the derived data, please cite the manuscript below and the underlying data sources."
-title: "Pre-Injury Hepatic Transcriptome Predicts Later-Onset Drug-Induced Liver Injury in Rat: Compound-Held-Out Evidence Beyond Dose"
+title: "Pre-Injury Hepatic Transcriptome Predicts Later-Onset Drug-Induced Liver Injury in Rat: Compound-Held-Out Validation Against a Dose Baseline"
 abstract: >-
   Analysis code and derived data for a forward-prediction study of drug-induced liver
   injury in rat. Compound-dose arms that are histopathologically normal at day 4 are used

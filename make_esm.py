@@ -1,9 +1,11 @@
 """Build the supplementary data files for submission.
 
-Each file is cited in the manuscript as Supplementary Data S1-S9 (Appendix A) and is
-written as esm/ESM_{n}.xlsx. A bare CSV has nowhere to carry the article title,
-journal, authors and corresponding author, so each file is an .xlsx with an `About`
-sheet holding that metadata and a `Data` sheet holding the table itself.
+Each file is cited in the manuscript as Supplementary Data S1-S9 and is written as
+esm/ESM_{n}.xlsx. A bare CSV has nowhere to carry the article title, authors and
+corresponding author, so each file is an .xlsx with an `About` sheet holding that
+metadata and a `Data` sheet holding the table itself. The target journal is
+deliberately not recorded here: it is not settled until acceptance, and a stale
+journal name in a public file is worse than none.
 
     python3 make_esm.py --derived repo_out/derived --out repo_out/esm
 """
@@ -14,8 +16,7 @@ from pathlib import Path
 import pandas as pd
 
 TITLE = ("Pre-Injury Hepatic Transcriptome Predicts Later-Onset Drug-Induced Liver "
-         "Injury in Rat: Compound-Held-Out Evidence Beyond Dose")
-JOURNAL = "Computational Toxicology"
+         "Injury in Rat: Compound-Held-Out Validation Against a Dose Baseline")
 AUTHORS = ("Dewi Damayanti Abdul Karim; Tahta Herdian Andika; "
            "Joana Freire Gameiro; Ferly Ardhy")
 CORRESPONDING = ("Tahta Herdian Andika, Department of Informatics Engineering, "
@@ -27,10 +28,10 @@ RULES = ["union", "any_finding", "moderate_plus", "injury"]
 
 def about(n: int, caption: str, source: str) -> pd.DataFrame:
     return pd.DataFrame({
-        "Field": ["Supplementary item", "Article title", "Journal", "Authors",
+        "Field": ["Supplementary item", "Article title", "Authors",
                   "Corresponding author", "Caption", "Source file in repository",
                   "Repository"],
-        "Value": [f"Supplementary Data S{n}", TITLE, JOURNAL, AUTHORS, CORRESPONDING,
+        "Value": [f"Supplementary Data S{n}", TITLE, AUTHORS, CORRESPONDING,
                   caption, source, REPO]})
 
 

@@ -3,7 +3,7 @@
 references.json is the manuscript's reference list in CSL-JSON, in citation order
 ([1]..[36]), with complete author lists and journal abbreviations verified against
 Crossref. It is the same data embedded in the manuscript's Mendeley citation fields
-(citation style: Computational Toxicology = Elsevier numeric, with titles).
+(numeric citation style with article titles).
 
     python3 make_ris.py references.json references.ris
 """
